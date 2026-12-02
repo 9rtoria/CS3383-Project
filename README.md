@@ -8,28 +8,26 @@ A browser-based Kanban task planning application built with **Java 17 + Spring B
 
 ## Requirements
 
-- **JDK 17 or newer** — check with `java -version`
-- No separate Maven installation needed — the Maven Wrapper handles everything
-- No database server needed — SQLite is embedded
-- An internet connection on first run so the Maven Wrapper can download dependencies
+- **JDK 17 or newer** — check with `java -version`. Required both to run the release JAR and to build from source.
+- **No Maven installation required** — building or running from source uses the bundled Maven Wrapper (`mvnw.cmd` on Windows, `./mvnw` on macOS/Linux). Running the prebuilt JAR does not use Maven at all.
+- No database server needed — SQLite is embedded, and the `data/` folder is created automatically on first run.
+- An internet connection is needed only on the first build, so the Maven Wrapper can download dependencies.
 
 ---
 
 ## Quick Start
 
-### Run with demo data (Windows PowerShell)
+### Option 1 — Run the prebuilt JAR (no Maven, no source needed)
 
-cd to the same directory as the .jar
+Requires Java 17 or newer. The JAR is self-contained: Spring Boot, Tomcat, and every dependency are bundled inside it.
+
 ```powershell
+cd path\to\release
 $env:SEED_DEMO="true"
-.\mvnw.cmd spring-boot:run
+java -jar project3383.jar
 ```
 
-### Run with demo data (macOS / Linux)
-
-```bash
-SEED_DEMO=true ./mvnw spring-boot:run
-```
+> The Maven Wrapper (`mvnw.cmd`) only exists in the source project root, next to `pom.xml`. It is **not** shipped in the release folder or in `target\`, so `.\mvnw.cmd` will fail there. Use `java -jar` instead.
 
 Then open **http://localhost:3383** and sign in with:
 
@@ -40,7 +38,32 @@ Password: DriftDemo123!
 
 `SEED_DEMO=true` seeds the demo workspace on an empty database. It does not overwrite an existing database.
 
+### Option 2 — Run from source (development)
+
+Run from the project root, where `mvnw.cmd` and `pom.xml` live — not from `target\`.
+
+Windows PowerShell:
+
+```powershell
+$env:SEED_DEMO="true"
+.\mvnw.cmd spring-boot:run
+```
+
+macOS / Linux:
+
+```bash
+SEED_DEMO=true ./mvnw spring-boot:run
+```
+
 ### Run without demo data
+
+From the release folder:
+
+```powershell
+java -jar project3383.jar
+```
+
+Or from the source project root:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -48,12 +71,23 @@ Password: DriftDemo123!
 
 Then open **http://localhost:3383/auth** to create a guest workspace, register, or sign in.
 
+The `data/` folder is created automatically on first run; `project3383.db` and `attachments/` are populated immediately, and `mfa.key` appears when MFA is first used. Back up the folder before deleting it — see [Reset Local Data](#reset-local-data).
+
 ---
 
 ## Build the JAR
 
+Run from the project root, where `pom.xml` and the Maven Wrapper live:
+
 ```powershell
 .\mvnw.cmd -DskipTests package
+```
+
+The artifact is written to `target\project3383-0.0.1-SNAPSHOT.jar`. `target\` holds only build output and does **not** contain `mvnw.cmd`, so always build from the project root.
+
+Run the built JAR:
+
+```powershell
 java -jar target\project3383-0.0.1-SNAPSHOT.jar
 ```
 
@@ -73,6 +107,8 @@ java -jar target\project3383-0.0.1-SNAPSHOT.jar --server.port=3390
 ---
 
 ## Run Tests
+
+Run from the project root:
 
 ```powershell
 .\mvnw.cmd test
@@ -106,7 +142,7 @@ data/attachments/*
 data/mfa.key
 ```
 
-The next launch recreates these files automatically. This is destructive — back up first if the data matters.
+The `data/` folder is created in the working directory you launch from — the folder containing the JAR for a release, or the project root when running from source. The next launch recreates these files automatically. This is destructive — back up first if the data matters.
 
 ---
 
