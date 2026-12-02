@@ -19,6 +19,7 @@ A browser-based Kanban task planning application built with **Java 17 + Spring B
 
 ### Run with demo data (Windows PowerShell)
 
+cd to the same directory as the .jar
 ```powershell
 $env:SEED_DEMO="true"
 .\mvnw.cmd spring-boot:run
