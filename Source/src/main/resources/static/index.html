@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drift is a calm, keyboard-first task planner with capacity-aware planning, boards, calendar, focus mode, and a local-first workspace.">
+  <title>Drift — a calmer place for your tasks</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2f6b56">
+  <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-calendar-up" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 9.5h17M12 17v-4M9.5 15l2.5-2.5 2.5 2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 9.5h17"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.2"/><path d="M15.4 15.4 21 21"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM9 12h6"/></symbol>
+    <symbol id="i-insights" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h7M15 7h5M4 17h3M11 17h9M8 4v6M15 14v6"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19h4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.8c-.9.7-1.6 1.2-1.6 2.5M12 17h.01"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-capture" viewBox="0 0 24 24"><path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-reopen" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 6.7M4 4v6h6"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v7a4 4 0 0 1-4 4H5M9 12l-4 4 4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4 4.6-5"/></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></symbol>
+    <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M4 7h12a5 5 0 0 1 0 10H9"/><circle cx="5" cy="18" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5.5-4.5-10-10-10z"/><circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+<symbol id="i-clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4.5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+<symbol id="i-calendar-range" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M17 14h-6M13 18H7M7 14h.01M17 18h.01"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand-row">
+        <a class="brand" href="/" aria-label="Drift home">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-swirl"/></svg></span>
+          <strong>Drift</strong>
+        </a>
+        <div class="brand-menu-wrap">
+          <button type="button" id="sidebarPlusButton" class="icon-btn quiet" title="New board" aria-label="New board" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <div id="sidebarPlusMenu" class="board-more-menu brand-menu hidden">
+            <button type="button" id="sidebarNewBoard" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>New board</button>
+            <button type="button" id="sidebarQuickCapture" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg>Quick capture</button>
+            <button type="button" id="sidebarWorkspaceSettings" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Workspace settings</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-switch-wrap">
+        <button type="button" id="workspaceMenuButton" class="workspace-switch" aria-haspopup="menu" aria-expanded="false">
+          <span id="workspaceInitial" class="workspace-avatar" aria-hidden="true">N</span>
+          <span class="workspace-copy">
+            <strong id="workspaceName">Workspace</strong>
+            <span id="workspaceType">Team workspace</span>
+          </span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div id="workspaceMenu" class="board-more-menu workspace-menu hidden"></div>
+      </div>
+
+      <div class="side-label nav-label">Plan</div>
+      <nav class="nav" aria-label="Views">
+        <button type="button" data-view="today" class="active"><svg class="icon nav-icon"><use href="#i-sun"/></svg><span>Today</span><span class="nav-kbd">G T</span></button>
+        <button type="button" data-view="upcoming"><svg class="icon nav-icon"><use href="#i-calendar-days"/></svg><span>Upcoming</span><span class="nav-kbd">G U</span></button>
+        <button type="button" data-view="calendar"><svg class="icon nav-icon"><use href="#i-calendar-days"/></svg><span>Calendar</span><span class="nav-kbd">G C</span></button>
+        <button type="button" data-view="search"><svg class="icon nav-icon"><use href="#i-search"/></svg><span>Search</span><span class="nav-kbd">/</span></button>
+        <button type="button" data-view="archive"><svg class="icon nav-icon"><use href="#i-archive"/></svg><span>Archive</span></button>
+        <button type="button" data-view="insights"><svg class="icon nav-icon"><use href="#i-insights"/></svg><span>Insights</span><span class="nav-kbd">G I</span></button>
+      </nav>
+
+      <div class="boards-section">
+        <div class="side-label boards-label">Boards <button type="button" id="newBoardButton" class="icon-btn quiet tiny" title="New board" aria-label="New board"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+        <div id="boardList" class="board-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="accountCard" class="account-card" data-view="settings" title="Settings" aria-label="Settings">
+          <span id="accountAvatar" class="account-avatar" aria-hidden="true">G</span>
+          <span class="account-copy">
+            <strong id="accountName">Guest workspace</strong>
+            <span id="accountEmail">Local session</span>
+          </span>
+          <svg class="icon"><use href="#i-gear"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="topbar-context">
+          <span id="topbarWorkspace" class="topbar-workspace">Workspace</span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <strong id="topbarView">Today</strong>
+        </div>
+        <div class="top-actions">
+          <span id="dateChip" class="date-chip hidden"></span>
+          <button type="button" id="captureButton" class="btn soft sm capture-top"><svg class="icon"><use href="#i-plus"/></svg><span>Capture</span><kbd>C</kbd></button>
+          <button type="button" id="paletteButton" class="icon-btn" title="Command palette (Ctrl/Cmd+K)" aria-label="Command palette"><svg class="icon"><use href="#i-command"/></svg></button>
+          <button type="button" id="searchTopButton" class="icon-btn" title="Search" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+          <div class="notification-wrap">
+            <button type="button" id="notificationsButton" class="icon-btn notification-btn" title="Notifications" aria-label="Notifications" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-bell"/></svg><span id="notificationCount" class="notification-dot zero">0</span></button>
+            <div id="notificationsPanel" class="notifications-panel hidden" role="menu">
+              <div class="menu-label notifications-head"><span>Notifications</span><button type="button" id="markAllReadButton" class="btn ghost sm notifications-mark"><svg class="icon"><use href="#i-check-check"/></svg> Mark read</button></div>
+              <div id="notificationList" class="notifications-list" data-i18n-skip></div>
+              <div class="menu-sep"></div>
+              <button type="button" id="notificationSettingsButton" role="menuitem" class="menu-item"><svg class="icon"><use href="#i-bell"/></svg><span>Notification settings</span></button>
+            </div>
+          </div>
+          <button type="button" id="shortcutsButton" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg class="icon"><use href="#i-help"/></svg></button>
+          <button type="button" id="soundTopButton" class="icon-btn" title="Mute interface sounds" aria-label="Mute interface sounds"><svg class="icon"><use href="#i-volume"/></svg></button>
+          <div class="account-menu-wrap">
+            <button type="button" id="themeMenuButton" class="icon-btn" title="Theme and account" aria-label="Theme and account" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-moon"/></svg></button>
+            <div id="themeAccountMenu" class="board-more-menu account-menu hidden"></div>
+          </div>
+          <button type="button" id="autoPlanButton" class="hidden" style="display:none" title="Auto-plan" aria-label="Auto-plan"></button>
+          <button type="button" id="newTaskButton" class="hidden" style="display:none" title="New task" aria-label="New task"></button>
+          <p id="viewEyebrow" class="hidden">Plan</p>
+          <h1 id="viewTitle" class="hidden">Today</h1>
+        </div>
+      </header>
+
+      <div id="offlineBanner" class="offline-banner hidden">
+        <span id="offlineText"></span>
+        <button type="button" id="offlineReviewButton" class="btn sm">Review queue</button>
+        <button type="button" id="offlineRetryButton" class="btn sm primary">Retry now</button>
+      </div>
+
+      <section id="todayView">
+        <section class="today-hero">
+          <div class="hero-copy">
+            <p class="hero-date"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg><span id="todayDateLabel">Sunday, November 1</span></p>
+            <h1 class="hero-title" id="todayGreeting">Good evening.</h1>
+            <p class="hero-sub" id="todaySub">Your day is open. Pick one meaningful thing, or capture whatever is on your mind.</p>
+            <div class="hero-actions">
+              <button type="button" id="todayCaptureButton" class="btn primary lg"><svg class="icon"><use href="#i-capture"/></svg><span>Capture a task</span></button>
+              <button type="button" id="todayMonthButton" class="btn lg"><svg class="icon"><use href="#i-calendar"/></svg><span>See the month</span></button>
+            </div>
+          </div>
+          <div class="capacity-card">
+            <div class="capacity-eyebrow">Today's capacity</div>
+            <div class="capacity-line">
+              <strong id="capacityNumber">0m</strong>
+              <span class="capacity-of">of <span id="capacityTotal">300</span> min</span>
+              <span id="capacityBadge" class="badge moss">Open</span>
+            </div>
+            <div id="capacityBar" class="capacity-bar"><span style="width:0%"></span></div>
+            <div class="capacity-stats">
+              <span id="capacitySuggested">0 suggested</span>
+              <span id="capacityHint">No tasks chosen yet.</span>
+            </div>
+            <div class="capacity-actions">
+              <button type="button" id="smartPlanButton" class="btn soft sm"><svg class="icon"><use href="#i-capture"/></svg>Smart Plan</button>
+              <button type="button" id="capacityRebalanceButton" class="btn ghost sm"><svg class="icon"><use href="#i-refresh"/></svg>Rebalance</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="todayError" class="hidden"></div>
+
+        <section class="auto-plan-card" id="todayPlanCard">
+          <div class="auto-plan-card-head">
+            <div>
+              <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg><span id="todayPlanMode">Auto-plan · Suggest only</span></p>
+              <h2>A plan that respects your limits</h2>
+              <p id="todayPlanStats">0 blocks today · 0h 0m planned</p>
+            </div>
+            <div class="auto-plan-card-actions">
+              <button type="button" id="todayPlanRefresh" class="btn ghost sm"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+              <button type="button" id="todayPlanReview" class="btn soft sm"><svg class="icon"><use href="#i-calendar-range"/></svg>Review plans</button>
+              <button type="button" id="todayPlanClear" class="btn ghost sm"><svg class="icon"><use href="#i-trash"/></svg>Clear plan</button>
+            </div>
+          </div>
+          <div class="auto-plan-card-foot">
+            <span id="todayPlanLimit" class="badge accent">Within weekly limit</span>
+            <span id="todayPlanMeta" class="field-hint"></span>
+            <span id="todayPlanUnscheduled" class="field-hint"></span>
+          </div>
+        </section>
+
+        <div id="dayFlowPanel" class="panel day-flow-panel">
+          <div class="day-flow-head">
+            <div>
+              <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg>Signature view</p>
+              <h2>Day flow</h2>
+              <p class="hint">Your chosen work laid across the day. Blocks breathe when the plan changes.</p>
+              <div class="day-flow-legend" aria-hidden>
+                <span><i class="chosen"></i>chosen</span>
+                <span><i class="suggested"></i>suggestion</span>
+              </div>
+            </div>
+            <div id="dayFlowRing" class="day-flow-ring" role="img" aria-label="Daily capacity planned">
+              <svg viewBox="0 0 74 74" width="74" height="74" aria-hidden>
+                <circle class="day-flow-ring-track" cx="37" cy="37" r="31" fill="none"></circle>
+                <circle id="dayFlowRingValueArc" class="day-flow-ring-value" cx="37" cy="37" r="31" fill="none"></circle>
+              </svg>
+              <div class="day-flow-ring-copy">
+                <strong id="dayFlowRingValue">0%</strong>
+                <span id="dayFlowRingLabel">planned</span>
+              </div>
+            </div>
+          </div>
+          <div id="dayFlowRailWrap" class="day-flow-rail-wrap">
+            <div id="dayFlowRail" class="day-flow-rail" data-i18n-skip role="group" aria-label="A 24 hour timeline of today's selected tasks">
+              <div id="dayFlowGrid" class="day-flow-grid" aria-hidden></div>
+            </div>
+            <div id="dayFlowHours" class="day-flow-hours" aria-hidden></div>
+          </div>
+          <div class="day-flow-foot">
+            <div id="dayFlowNext" class="day-flow-next" data-i18n-skip></div>
+            <div class="day-flow-actions">
+              <button type="button" id="dayFlowFocusNext" class="btn ghost sm"><svg class="icon"><use href="#i-play"/></svg>Focus next</button>
+              <button type="button" id="dayFlowRebalance" class="btn soft sm"><svg class="icon"><use href="#i-refresh"/></svg>Rebalance</button>
+            </div>
+          </div>
+          <div id="dayFlowLater" class="day-flow-later">
+            <svg class="icon"><use href="#i-help"/></svg><span>Drag a block here — or use Dismiss on a task below — to let it wait for another day.</span>
+          </div>
+        </div>
+        <div class="today-grid">
+          <div class="today-work-panel">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">A short list, not a backlog</h2>
+                <p class="section-subtitle">Ordered by what needs you first. Keep it honest.</p>
+              </div>
+              <button type="button" id="applyTodayPlanButton" class="btn sm hidden">Apply plan</button>
+            </div>
+            <div id="todayList" class="today-list" data-i18n-skip></div>
+          </div>
+          <div class="today-side">
+            <aside class="panel today-glance" aria-label="At a glance">
+              <div class="section-head">
+                <h2 class="section-title">At a glance</h2>
+                <button type="button" id="glanceInsightsButton" class="btn ghost sm">Next 14 days <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              </div>
+              <div class="side-list">
+                <div class="glance-row"><span><i class="side-dot over"></i> Overdue</span><strong id="glanceOverdue">0</strong></div>
+                <div class="glance-row"><span><i class="side-dot today"></i> Chosen today</span><strong id="glanceChosen">0</strong></div>
+                <div class="glance-row"><span><i class="side-dot week"></i> <span id="glanceOpenLabel">Open in workspace</span></span><strong id="glanceOpen">0</strong></div>
+              </div>
+            </aside>
+            <section class="panel side-note" aria-labelledby="paceNoteTitle">
+              <h2 id="paceNoteTitle" class="section-title">A note on pace</h2>
+              <p id="paceNoteText" class="section-subtitle">The list is a suggestion, not a debt. If only the first task happens, that still counts.</p>
+            </section>
+            <section class="panel side-quote">
+              <blockquote>“Slow is smooth. Smooth is fast.”</blockquote>
+              <p>Make the next step obvious, then take it.</p>
+            </section>
+          </div>
+        </div>
+        <div class="today-foot inline">
+          <button type="button" id="todayOpenBoardButton" class="btn ghost">Open the full board <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <span class="field-hint">Suggestions use local rules only — no model call.</span>
+        </div>
+      </section>
+
+      <section id="boardView" class="hidden" aria-label="Board">
+        <div class="board-header">
+          <div class="board-heading">
+            <p class="eyebrow" id="boardEyebrow">Workspace · Shared with workspace</p>
+            <h1 id="boardTitle" class="page-title">Board</h1>
+            <p class="board-sub"><span id="boardDescription"></span><span id="boardMeta" class="muted small"></span></p>
+            <span id="boardVisibility" class="hidden">Shared with workspace</span>
+          </div>
+          <div class="board-header-actions">
+            <div class="view-switch" role="group" aria-label="Board layout">
+              <button type="button" id="boardViewButton" class="active"><svg class="icon"><use href="#i-board"/></svg><span>Board</span></button>
+              <button type="button" id="listViewButton"><svg class="icon"><use href="#i-list"/></svg><span>List</span></button>
+            </div>
+            <button type="button" id="boardNewTaskButton" class="btn primary"><svg class="icon"><use href="#i-plus"/></svg><span>New task</span><kbd class="kbd">C</kbd></button>
+            <button type="button" id="boardMoreButton" class="icon-btn" aria-label="Board actions" aria-expanded="false"><svg class="icon"><use href="#i-more"/></svg></button>
+            <div id="boardMoreMenu" class="board-more-menu hidden">
+              <button type="button" id="boardSettingsButton" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Board settings</button>
+              <button type="button" id="boardShareButton" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span id="boardShareLabel">Share read-only link</span></button>
+              <button type="button" id="boardDuplicateButton" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate board</button>
+              <div class="menu-sep"></div>
+              <button type="button" id="boardArchiveButton" class="menu-item"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Archive board</button>
+              <button type="button" id="boardDeleteButton" class="menu-item danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete board</button>
+            </div>
+          </div>
+        </div>
+        <div class="board-toolbar">
+          <label class="board-search"><svg class="icon"><use href="#i-search"/></svg><input id="boardFilterInput" type="search" placeholder="Filter this board…"></label>
+          <select id="boardPriorityFilter" class="select" aria-label="Filter by priority">
+            <option value="">All priorities</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+            <option value="none">No priority</option>
+          </select>
+          <select id="boardAssigneeFilter" class="select" aria-label="Filter by assignee">
+            <option value="">Everyone</option>
+          </select>
+          <button type="button" id="boardClearFiltersButton" class="btn ghost sm hidden">Clear</button>
+          <span class="board-toolbar-end">
+            <span id="boardTaskCount" class="board-task-count"></span>
+            <button type="button" id="boardAddTaskButton" class="icon-btn" title="Add column" aria-label="Add column"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </span>
+        </div>
+        <div id="bulkToolbar" class="bulk-toolbar hidden">
+          <strong id="bulkCount" class="bulk-count">0 selected</strong>
+          <button type="button" id="bulkCompleteButton" class="btn sm">Complete</button>
+          <button type="button" id="bulkArchiveButton" class="btn ghost sm">Archive</button>
+          <div class="bulk-move">
+            <select id="bulkMoveTarget" class="select" aria-label="Bulk destination column"></select>
+            <button type="button" id="bulkMoveButton" class="btn ghost sm">Move</button>
+          </div>
+          <button type="button" id="bulkDeleteButton" class="btn danger sm">Delete</button>
+          <button type="button" id="bulkClearButton" class="btn ghost sm">Clear</button>
+        </div>
+        <div id="board" class="board" data-i18n-skip></div>
+      </section>
+
+      <section id="calendarView" class="hidden" aria-label="Calendar">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>Time, at a glance</p>
+            <h1 class="page-title">Calendar</h1>
+            <p class="page-sub">Dates are commitments; everything else can stay flexible.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="calendarTodayButton" class="btn">Today</button>
+            <button type="button" id="calendarNewTaskButton" class="btn primary"><svg class="icon"><use href="#i-plus"/></svg><span>New task</span></button>
+          </div>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar-panel">
+            <div class="calendar-head">
+              <div class="calendar-month-nav">
+                <button type="button" id="calendarPrev" class="icon-btn" aria-label="Previous month"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+                <button type="button" id="calendarNext" class="icon-btn" aria-label="Next month"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+                <h2 id="calendarTitle">Calendar</h2>
+              </div>
+              <span id="calendarDatedCount" class="badge slate">0 dated</span>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid" data-i18n-skip></div>
+          </div>
+          <aside class="calendar-side">
+            <div class="calendar-side-card">
+              <h2 id="calendarDayTitle">Pick a day</h2>
+              <p id="calendarDayHint">Select a date to read it without the grid.</p>
+              <div id="calendarDayList" class="calendar-day-list" data-i18n-skip></div>
+            </div>
+            <div class="calendar-side-card">
+              <h2>Dated tasks</h2>
+              <p id="calendarDatedHint">Tasks with a due date stay in their board, where they belong.</p>
+              <button type="button" id="calendarRetryButton" class="btn sm hidden" style="margin-top:10px">Retry</button>
+            </div>
+            <div class="calendar-side-card quote">
+              <blockquote>“A calendar is a promise to your future self.”</blockquote>
+              <small>Keep promises small enough to keep.</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="upcomingView" class="hidden" aria-label="Upcoming">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-calendar-range"/></svg>Planning horizon</p>
+            <h1 class="page-title">Upcoming</h1>
+            <p class="page-sub">A gentle look forward. Nothing here is on fire yet — that’s the point.</p>
+          </div>
+          <div class="page-actions">
+            <div class="view-switch" role="group" aria-label="Upcoming range">
+              <button type="button" data-upcoming-range="7">7 days</button>
+              <button type="button" data-upcoming-range="14" class="active">14 days</button>
+              <button type="button" data-upcoming-range="30">30 days</button>
+            </div>
+            <button type="button" id="upcomingNewTaskButton" class="btn primary"><svg class="icon"><use href="#i-plus"/></svg><span>New task</span></button>
+          </div>
+        </div>
+        <div id="upcomingList" class="upcoming-list" data-i18n-skip></div>
+        <div class="inline upcoming-foot">
+          <p id="upcomingFoot" class="field-hint"></p>
+          <button type="button" id="upcomingChangeRange" class="btn ghost sm">Change range <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+      </section>
+
+      <section id="archiveView" class="hidden" aria-label="Archive">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Out of the way, not gone</p>
+            <h1 class="page-title">Archive</h1>
+            <p class="page-sub">Completed and archived work. Restore anything you still need; the rest can stay quiet.</p>
+          </div>
+        </div>
+        <div id="archiveError" class="hidden"></div>
+        <div id="archiveBoardsSection" class="archive-section hidden">
+          <h2>Archived boards</h2>
+          <p id="archiveBoardsMeta">Whole boards, folded away.</p>
+          <div id="archiveBoardsList" class="archive-list" data-i18n-skip></div>
+        </div>
+        <div class="archive-section">
+          <h2>Archived tasks</h2>
+          <p id="archiveArchivedMeta">0 tasks put away explicitly.</p>
+          <div id="archiveArchivedList" class="archive-list" data-i18n-skip></div>
+        </div>
+        <div class="archive-section">
+          <h2>Completed</h2>
+          <p id="archiveCompletedMeta">0 finished tasks. Reopen one if it wasn’t really done.</p>
+          <div id="archiveList" class="archive-list" data-i18n-skip></div>
+        </div>
+      </section>
+
+      <section id="searchView" class="hidden" aria-label="Search">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Find anything</p>
+            <h1 class="page-title">Search</h1>
+            <p class="page-sub">Full-text across every board you can see. Press <kbd class="inline-kbd">/</kbd> anywhere to come back here.</p>
+          </div>
+        </div>
+        <div class="search-shell">
+          <div class="search-bar-row">
+            <label class="search-field">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input id="searchInput" type="search" placeholder="Search titles, descriptions and labels…" aria-label="Search tasks">
+            </label>
+            <kbd class="inline-kbd search-kbd">/</kbd>
+          </div>
+          <div class="search-filters">
+            <div class="filter-chips" id="searchStatusChips" role="group" aria-label="Filter by status">
+              <button type="button" data-search-status="all" class="active">Everything</button>
+              <button type="button" data-search-status="open">Open</button>
+              <button type="button" data-search-status="done">Done</button>
+              <button type="button" data-search-status="overdue">Overdue</button>
+            </div>
+            <span class="filter-sep" aria-hidden="true"></span>
+            <select id="searchPriorityFilter" class="select" aria-label="Filter by priority">
+              <option value="">Any priority</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="none">None</option>
+            </select>
+            <select id="searchBoardFilter" class="select" aria-label="Filter by board">
+              <option value="">Any board</option>
+            </select>
+            <button type="button" id="searchResetButton" class="btn ghost sm hidden"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Reset</button>
+          </div>
+          <div class="search-results-head">
+            <span id="searchMeta">0 results</span>
+            <span id="searchStatusHint"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> all statuses</span>
+          </div>
+          <div id="searchResults" class="search-results" data-i18n-skip></div>
+          <button type="button" id="searchLoadMore" class="btn block hidden" style="margin-top:14px">Load more</button>
+          <p id="searchScopeHint" class="field-hint search-scope">Search is scoped to this workspace. Private boards only appear if they are yours.</p>
+          <button type="button" id="searchOpenBoardButton" class="btn ghost sm search-open-board">Open a board <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+        </div>
+      </section>
+
+      <section id="insightsView" class="hidden" aria-label="Insights">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-insights"/></svg>Planning depth, on demand</p>
+            <h1 class="page-title">Insights</h1>
+            <p class="page-sub">A longer horizon and a kinder read on load. No scores, no guilt.</p>
+          </div>
+          <div class="page-actions">
+            <div class="view-switch" role="group" aria-label="Insights view">
+              <button type="button" id="insightsTimelineButton" class="active"><svg class="icon"><use href="#i-calendar"/></svg><span>Timeline</span></button>
+              <button type="button" id="insightsWorkloadButton"><svg class="icon"><use href="#i-user"/></svg><span>Workload</span></button>
+            </div>
+            <button type="button" id="insightsNewTaskButton" class="btn primary"><svg class="icon"><use href="#i-plus"/></svg><span>New task</span></button>
+          </div>
+        </div>
+        <div class="insights-toolbar">
+          <span id="insightsMeta">0 dated tasks</span>
+          <div id="insightsRange" class="view-switch" role="group" aria-label="Date range">
+            <button type="button" data-range="14">14 days</button>
+            <button type="button" data-range="30" class="active">30 days</button>
+            <button type="button" data-range="60">60 days</button>
+          </div>
+        </div>
+        <div id="insightsGrid" class="insights-content"></div>
+      </section>
+
+      <section id="mfaLockView" class="hidden" aria-label="Multi-factor authentication required">
+        <div class="mfa-lock panel">
+          <span class="empty-mark" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+          <p class="eyebrow">Security check</p>
+          <h1 class="page-title">Multi-factor authentication required</h1>
+          <p id="mfaLockCopy" class="page-sub">This workspace requires MFA. Enable it in account settings, then reload.</p>
+          <a class="btn primary" href="/settings#security">Open security settings</a>
+        </div>
+      </section>
+
+      <section id="settingsView" class="hidden" aria-label="Settings">
+        <div class="settings-shell">
+          <header class="settings-mobile-head">
+            <a class="brand" href="/" aria-label="Drift home">
+              <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-swirl"/></svg></span>
+              <strong>Drift</strong>
+            </a>
+            <a class="settings-mobile-back" href="/"><svg class="icon"><use href="#i-arrow-left"/></svg> Back to app</a>
+          </header>
+          <aside class="settings-nav" aria-label="Settings navigation">
+            <a class="brand settings-brand" href="/" aria-label="Drift home">
+              <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-swirl"/></svg></span>
+              <strong>Drift</strong>
+            </a>
+            <a id="settingsBack" class="settings-back" href="/"><svg class="icon"><use href="#i-arrow-left"/></svg> Back to app</a>
+            <div class="settings-workspace">
+              <span id="settingsWorkspaceAvatar" class="workspace-avatar">NS</span>
+              <div>
+                <strong id="settingsWorkspaceName">Workspace</strong>
+                <span id="settingsWorkspaceRole">Owner</span>
+              </div>
+            </div>
+            <label class="settings-search"><svg class="icon"><use href="#i-search"/></svg><input id="settingsSearch" type="search" placeholder="Search settings" aria-label="Search settings"></label>
+            <nav id="settingsNav" class="settings-nav-list"></nav>
+            <div class="settings-foot">
+              <div class="settings-user">
+                <span id="settingsUserAvatar" class="account-avatar" aria-hidden="true">MC</span>
+                <span class="account-copy">
+                  <strong id="settingsUserName">Maya Chen</strong>
+                  <span id="settingsUserEmail">demo@drift.local</span>
+                </span>
+              </div>
+            </div>
+          </aside>
+          <div class="settings-content">
+            <header class="settings-header">
+              <div>
+                <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg> Account &amp; workspace</p>
+                <h1 class="settings-title">Settings</h1>
+                <p class="settings-sub">Quiet controls for how Drift works for you.</p>
+              </div>
+              <div class="settings-header-actions">
+                <span id="settingsSaveState" class="settings-save-state" aria-live="polite">Autosave</span>
+                <button type="button" id="settingsThemeToggle" class="icon-btn" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+              </div>
+            </header>
+            <select id="settingsMobileSection" class="select settings-mobile-section" aria-label="Settings section"></select>
+            <div id="settingsSections"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" data-view="today" class="mobile-nav-item active"><svg class="icon"><use href="#i-sun"/></svg><span>Today</span></button>
+    <button type="button" data-view="upcoming" class="mobile-nav-item"><svg class="icon"><use href="#i-calendar-days"/></svg><span>Upcoming</span></button>
+    <button type="button" data-view="board" class="mobile-nav-item"><svg class="icon"><use href="#i-board"/></svg><span>Board</span></button>
+    <button type="button" data-view="search" class="mobile-nav-item"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></button>
+    <button type="button" data-view="settings" class="mobile-nav-item"><svg class="icon"><use href="#i-gear"/></svg><span>Settings</span></button>
+  </nav>
+
+  <div id="autoPlanModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="autoPlanTitle">
+    <div class="modal auto-plan-modal">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg><span id="autoPlanEyebrow">Local scheduling · no model call</span></p>
+          <h2 id="autoPlanTitle">Auto-plan</h2>
+        </div>
+        <button type="button" id="closeAutoPlanModal" class="icon-btn" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="autoPlanPreview" class="auto-plan-content" data-i18n-skip></div>
+      <div class="modal-actions auto-plan-actions">
+        <span class="field-hint auto-plan-footer-note" id="autoPlanFooterNote">Nothing changes until you apply. Undo stays available for five minutes.</span>
+        <button type="button" id="cancelAutoPlanButton" class="btn ghost">Cancel</button>
+        <button type="button" id="applyAutoPlanButton" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="applyAutoPlanLabel">Apply this plan</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="membersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="membersTitle">
+    <div class="modal" style="max-width:620px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h2 id="membersTitle">Members</h2>
+        </div>
+        <button type="button" id="closeMembersModal" class="btn ghost sm" aria-label="Close">Close</button>
+      </div>
+      <div id="memberList" class="detail-list"></div>
+      <div class="detail-section">
+        <h3>Invite someone</h3>
+        <div class="comment-compose">
+          <input id="inviteEmail" class="input" type="email" placeholder="teammate@example.com" aria-label="Invite email">
+          <select id="inviteRole" class="select" aria-label="Invite role">
+            <option value="MEMBER">Member</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+          <button type="button" id="inviteButton" class="btn primary">Invite</button>
+        </div>
+        <div id="inviteResult" class="small muted" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal" style="max-width:460px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Account</p>
+          <h2 id="authTitle">Sign in</h2>
+        </div>
+        <button type="button" id="closeAuthModal" class="btn ghost sm" aria-label="Close">Close</button>
+      </div>
+      <form id="authForm">
+        <div class="field hidden" id="authNameField">
+          <label for="authName">Name</label>
+          <input id="authName" class="input" maxlength="80" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" class="input" type="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" class="input" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+        </div>
+        <div class="field hidden" id="authTotpField">
+          <label for="authTotp">Two-factor code</label>
+          <input id="authTotp" class="input" inputmode="numeric" autocomplete="one-time-code" placeholder="123456 or a backup code">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="authModeButton" class="btn spacer">Create account</button>
+          <button type="submit" id="authSubmit" class="btn primary">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="captureModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="captureTitle">
+    <div class="modal capture-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Quick capture</p>
+          <h2 id="captureTitle" class="sr-only">What needs doing?</h2>
+        </div>
+        <button type="button" id="closeCaptureModal" class="icon-btn" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <textarea id="captureInput" class="capture-input" rows="3" aria-label="What needs doing?" placeholder="What needs doing? Try “Draft launch note tomorrow 2pm !high #Work ~45m”"></textarea>
+      <div id="captureVoice" class="capture-voice">
+        <button type="button" id="captureVoiceButton" class="btn ghost sm" aria-pressed="false"><svg class="icon"><use href="#i-mic"/></svg><span id="captureVoiceLabel">Speak</span></button>
+        <span id="captureVoiceHint" class="field-hint">Uses your browser’s speech service. Edit the words before adding; typing always works too.</span>
+        <span id="captureHeard" class="badge accent hidden">Heard</span>
+      </div>
+      <p id="captureVoiceError" class="field-error hidden" role="alert"></p>
+      <div id="capturePreview" class="capture-preview" aria-live="polite" data-i18n-skip></div>
+      <div class="capture-options">
+        <label class="field">
+          <span class="label">Board</span>
+          <select id="captureBoard" class="select" aria-label="Board"></select>
+        </label>
+        <label class="field">
+          <span class="label">Column</span>
+          <select id="captureColumn" class="select" aria-label="Column"></select>
+        </label>
+        <button type="button" id="captureAddButton" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg><span id="captureAddLabel">Add task</span><span class="kbd">C</span></button>
+      </div>
+      <p class="capture-tip">Keep it small. You can add details, checklists and people later — or press Esc and come back.</p>
+    </div>
+  </div>
+
+  <div id="taskModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Task details">
+    <div class="modal task-drawer">
+      <div class="modal-head">
+        <div>
+          <p id="taskEyebrow" class="eyebrow">Task</p>
+          <div class="badge-row"><span id="taskPriorityBadge" class="badge slate hidden">Low</span></div>
+          <h2 id="taskModalTitle" class="sr-only" hidden>New task</h2>
+        </div>
+        <button type="button" id="closeModal" class="icon-btn" aria-label="Close panel"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <div class="task-title-row">
+          <button type="button" id="taskCompleteToggle" class="task-complete-toggle hidden" aria-label="Complete task"></button>
+          <textarea id="taskTitle" name="title" class="task-detail-title" rows="2" maxlength="300" required autocomplete="off" aria-label="Task title" placeholder="What needs doing?"></textarea>
+        </div>
+        <div id="taskMetaBadges" class="task-meta-badges" data-i18n-skip></div>
+
+        <div class="property-grid">
+          <label class="property-row" id="columnField">
+            <span class="property-label" id="taskColumnLabel"><svg class="icon"><use href="#i-circle"/></svg> <span id="taskColumnLabelText">Status</span></span>
+            <select id="taskColumn" name="columnId" class="select" aria-label="Status"></select>
+          </label>
+          <label class="property-row">
+            <span class="property-label"><svg class="icon"><use href="#i-user"/></svg> Assignee</span>
+            <select id="taskAssignee" name="assigneeId" class="select" aria-label="Assignee">
+              <option value="">Unassigned</option>
+            </select>
+          </label>
+          <div class="property-row">
+            <span class="property-label"><svg class="icon"><use href="#i-calendar"/></svg> Due</span>
+            <div class="property-value inline">
+              <input id="taskDue" name="dueDate" class="input" type="date" aria-label="Due date">
+              <input id="taskDueTime" name="dueTime" class="input" type="time" aria-label="Due time">
+              <label class="checkbox"><input id="taskDueAllDay" name="dueAllDay" type="checkbox" checked> All day</label>
+            </div>
+          </div>
+          <label class="property-row">
+            <span class="property-label"><svg class="icon"><use href="#i-clock"/></svg> Estimate</span>
+            <span class="property-value inline">
+              <input id="taskEstimate" name="estimateMinutes" class="input" type="number" min="5" max="1440" step="5" placeholder="Minutes" aria-label="Estimate in minutes">
+              <span class="field-hint">minutes</span>
+            </span>
+          </label>
+          <div class="property-row">
+            <span class="property-label"><svg class="icon"><use href="#i-clock"/></svg> Tracked</span>
+            <span class="property-value inline">
+              <span id="taskTrackedBadge" class="badge slate">No focus time yet</span>
+              <input id="taskActual" name="actualMinutes" type="hidden">
+            </span>
+          </div>
+          <label class="property-row">
+            <span class="property-label">Priority</span>
+            <select id="taskPriority" name="priority" class="select" aria-label="Priority">
+              <option value="none">None</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </label>
+          <label class="property-row">
+            <span class="property-label">Labels</span>
+            <input id="taskLabels" name="labels" class="input" maxlength="400" placeholder="Work, Personal" aria-label="Labels, comma separated">
+          </label>
+          <label class="property-row">
+            <span class="property-label"><svg class="icon"><use href="#i-repeat"/></svg> Repeats</span>
+            <select id="taskRecurrence" name="recurrenceRule" class="select" aria-label="Recurrence">
+              <option value="">Does not repeat</option>
+              <option value="FREQ=DAILY;INTERVAL=1">Every day</option>
+              <option value="FREQ=WEEKLY;INTERVAL=1">Every week</option>
+              <option value="FREQ=WEEKLY;INTERVAL=1;BYDAY=MO,TU,WE,TH,FR">Every weekday</option>
+              <option value="FREQ=MONTHLY;INTERVAL=1">Every month</option>
+            </select>
+          </label>
+          <label class="property-row">
+            <span class="property-label">Reminder</span>
+            <select id="taskReminderOffset" class="select" aria-label="Reminder">
+              <option value="">No reminder</option>
+              <option value="0">At due time</option>
+              <option value="10">10 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="1440">1 day before</option>
+            </select>
+          </label>
+        </div>
+        <input id="taskStart" name="startDate" type="hidden">
+
+        <div class="detail-section drawer-section">
+          <div class="section-head"><h3>Notes</h3></div>
+          <textarea id="taskDescription" name="description" class="textarea description-editor" maxlength="10000" placeholder="Context, links, the smallest next step…" aria-label="Task description"></textarea>
+        </div>
+
+        <div id="taskDetail" class="hidden">
+          <div class="detail-section">
+            <div class="section-head">
+              <h3 id="subtaskHeading">Checklist</h3>
+              <button type="button" id="subtaskSuggestButton" class="btn ghost sm"><svg class="icon"><use href="#i-capture"/></svg>Suggest</button>
+              <span id="subtaskProgress" class="checklist-meter" aria-hidden="true"></span>
+            </div>
+            <div id="subtaskList" class="detail-list" data-i18n-skip></div>
+            <div id="subtaskSuggestions" class="checklist-suggestions" data-i18n-skip></div>
+            <div id="subtaskForm" class="comment-compose">
+              <input id="subtaskTitle" class="input" maxlength="300" placeholder="Add a checklist item" aria-label="New checklist item">
+              <button type="button" id="subtaskAddButton" class="btn sm" disabled><svg class="icon"><use href="#i-plus"/></svg>Add</button>
+            </div>
+          </div>
+          <div class="detail-section">
+            <h3><svg class="icon"><use href="#i-workflow"/></svg>Waiting on</h3>
+            <div id="dependencyList" class="detail-list" data-i18n-skip></div>
+            <div class="comment-compose">
+              <select id="dependencySelect" class="select" aria-label="Add a blocking task"></select>
+              <button type="button" id="dependencyAddButton" class="btn sm"><svg class="icon"><use href="#i-plus"/></svg>Add</button>
+            </div>
+          </div>
+          <div class="detail-section">
+            <div class="section-head">
+              <h3>Attachments</h3>
+              <button type="button" id="attachmentUploadButton" class="btn ghost sm">Attach file</button>
+            </div>
+            <div id="attachmentList" class="detail-list" data-i18n-skip></div>
+            <div class="comment-compose hidden">
+              <input id="attachmentInput" type="file" aria-label="Upload attachments">
+            </div>
+          </div>
+          <div class="detail-section">
+            <h3>Comments</h3>
+            <div id="commentList" class="detail-list" data-i18n-skip></div>
+            <div id="commentForm" class="comment-compose">
+              <textarea id="commentBody" class="textarea" maxlength="10000" placeholder="Add context, ask a question, or leave a note for later…" aria-label="New comment"></textarea>
+              <button type="button" id="commentAddButton" class="btn primary sm" disabled>Send</button>
+            </div>
+          </div>
+          <div class="detail-section hidden">
+            <div id="reminderList" class="detail-list" data-i18n-skip></div>
+            <input id="reminderAt" type="datetime-local" aria-label="Reminder time">
+            <button type="button" id="reminderAddButton" class="btn sm">Add</button>
+          </div>
+          <div class="detail-section">
+            <h3>Activity</h3>
+            <div id="activityList" class="detail-list activity-list" data-i18n-skip></div>
+          </div>
+        </div>
+
+        <div class="modal-actions task-drawer-actions">
+          <button type="button" id="cancelModal" class="btn ghost">Close</button>
+          <span class="task-drawer-spacer"></span>
+          <button type="button" id="focusTaskButton" class="btn soft sm hidden"><svg class="icon"><use href="#i-play"/></svg>Focus</button>
+          <button type="button" id="copyTaskLinkButton" class="btn ghost sm hidden"><svg class="icon"><use href="#i-link"/></svg>Link</button>
+          <button type="button" id="archiveTaskButton" class="btn ghost sm hidden"><svg class="icon"><use href="#i-archive"/></svg>Archive</button>
+          <div class="task-more-wrap">
+            <button type="button" id="taskMoreButton" class="icon-btn" aria-label="More task actions" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-more"/></svg></button>
+            <div id="taskMoreMenu" class="board-more-menu task-more-menu hidden">
+              <button type="button" id="taskMoreClose" class="menu-item">Close panel</button>
+              <button type="button" id="taskMoreReload" class="menu-item">Reload latest</button>
+              <div class="menu-sep"></div>
+              <button type="button" id="deleteTaskButton" class="menu-item danger">Delete task</button>
+            </div>
+          </div>
+          <button type="submit" id="saveTaskButton" class="btn primary hidden">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="focusMode" class="focus-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="focusModeTitle">
+    <div class="focus-mode">
+      <header class="focus-mode-head">
+        <span class="brand"><span class="brand-mark" aria-hidden>≈</span><strong>Drift</strong></span>
+        <button type="button" id="leaveFocusButton" class="btn ghost sm"><svg class="icon"><use href="#i-chevron-left"/></svg>Leave focus</button>
+      </header>
+
+      <div id="focusActive" class="focus-active">
+        <div class="focus-stage">
+          <div id="focusOrb" class="focus-orb" aria-hidden></div>
+          <div class="focus-ring-wrap">
+            <svg viewBox="0 0 248 248" class="focus-ring" aria-hidden>
+              <circle class="focus-ring-track" cx="124" cy="124" r="112"></circle>
+              <circle id="focusRingArc" class="focus-ring-value" cx="124" cy="124" r="112"></circle>
+            </svg>
+            <div class="focus-ring-copy">
+              <span id="focusPhaseLabel" class="focus-phase">Ready when you are</span>
+              <strong id="focusClock">00:00</strong>
+              <span id="focusEstimateLabel">of 25m estimated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="focus-task-copy">
+          <div id="focusTaskMeta" class="eyebrow" data-i18n-skip></div>
+          <h1 id="focusModeTitle" data-i18n-skip></h1>
+          <p id="focusPrompt">One task. One timer. No feed, no backlog, no noise.</p>
+          <div id="focusBadges" class="focus-meta" data-i18n-skip></div>
+        </div>
+
+        <div class="focus-controls">
+          <button type="button" id="focusToggle" class="btn primary lg"><svg class="icon"><use href="#i-play"/></svg> Begin focus</button>
+          <button type="button" id="focusComplete" class="btn soft lg" disabled><svg class="icon"><use href="#i-check"/></svg> Complete task</button>
+          <button type="button" id="focusLogLeave" class="btn ghost sm hidden">Log time and leave</button>
+        </div>
+        <p id="focusError" class="field-error hidden" role="alert"></p>
+        <p class="focus-hint">Time is saved to this task when you complete it or leave. No audio is captured; task text stays in this workspace.</p>
+      </div>
+
+      <div id="focusDone" class="focus-done hidden" role="status">
+        <span class="focus-done-mark" aria-hidden>✓</span>
+        <div class="eyebrow">Session complete</div>
+        <h1>That’s enough.</h1>
+        <p id="focusDoneCopy" data-i18n-skip></p>
+        <div id="focusDoneStats" class="focus-done-stats" data-i18n-skip></div>
+        <button type="button" id="focusReturn" class="btn primary lg">Return to Today</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="paletteModal" class="modal-backdrop hidden palette-backdrop" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <h2 id="paletteTitle" class="sr-only">Command palette</h2>
+    <div class="palette-card">
+      <div class="palette-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="paletteInput" class="input" placeholder="Search or jump to…" aria-label="Search commands and tasks" autocomplete="off">
+        <span class="kbd">Esc</span>
+      </div>
+      <div id="paletteResults" class="palette-list" role="listbox" aria-label="Results" data-i18n-skip></div>
+      <div class="palette-foot">
+        <span><span class="kbd">↑</span><span class="kbd">↓</span> <span class="palette-foot-label">Navigate</span></span>
+        <span><span class="kbd">↵</span> <span class="palette-foot-label">Open</span></span>
+        <span><span class="kbd">Esc</span> <span class="palette-foot-label">Close</span></span>
+        <span class="palette-brand">Drift command</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Stay in flow</p>
+          <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+        </div>
+        <button type="button" id="closeShortcuts" class="icon-btn" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="settings-card shortcut-card">
+        <div id="shortcutList" class="shortcut-list" data-i18n-skip></div>
+        <label class="settings-row shortcut-toggle">
+          <div class="settings-copy">
+            <strong>Single-key shortcuts</strong>
+            <p class="field-hint">C, /, ? and G sequences. Turn off if they conflict with assistive technology or another tool.</p>
+          </div>
+          <div class="settings-control">
+            <input id="singleKeyShortcutsToggle" type="checkbox" aria-label="Enable single-key shortcuts">
+          </div>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="shortcutsDone" class="btn primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="boardSettingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="boardSettingsTitle">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Board</p>
+          <h2 id="boardSettingsTitle">Board settings</h2>
+        </div>
+        <button type="button" id="closeBoardSettings" class="btn ghost sm" aria-label="Close">Close</button>
+      </div>
+      <form id="boardSettingsForm">
+        <div class="field">
+          <label for="boardSettingsName">Name</label>
+          <input id="boardSettingsName" class="input" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="boardSettingsDescription">Description</label>
+          <textarea id="boardSettingsDescription" class="textarea" maxlength="1000" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="boardSettingsVisibility">Who can see this board?</label>
+          <select id="boardSettingsVisibility" class="select">
+            <option value="workspace">Everyone in the workspace</option>
+            <option value="private">Only me and workspace admins</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelBoardSettings" class="btn ghost">Cancel</button>
+          <button type="submit" id="saveBoardSettings" class="btn primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="columnModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="columnModalTitle">
+    <div class="modal" style="max-width:420px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Board structure</p>
+          <h2 id="columnModalTitle">Add a column</h2>
+        </div>
+        <button type="button" id="closeColumnModal" class="btn ghost sm" aria-label="Close">Close</button>
+      </div>
+      <form id="columnForm">
+        <input id="columnId" type="hidden">
+        <div class="field">
+          <label for="columnName">Name</label>
+          <input id="columnName" class="input" maxlength="60" required placeholder="e.g. Waiting on">
+        </div>
+        <div id="columnEditFields" class="hidden">
+          <div class="form-row">
+            <div class="field">
+              <label for="columnWipLimit">WIP limit</label>
+              <input id="columnWipLimit" class="input" type="number" min="1" max="999" placeholder="No limit">
+            </div>
+            <label class="checkbox column-wip-toggle" for="columnWipEnforced">
+              <input id="columnWipEnforced" type="checkbox">
+              <span>Enforce limit</span>
+            </label>
+          </div>
+          <label class="checkbox" for="columnIsDone">
+            <input id="columnIsDone" type="checkbox">
+            <span>Tasks here count as done</span>
+          </label>
+          <p class="field-hint">Done columns complete tasks automatically. At least one done column must remain.</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelColumnModal" class="btn ghost">Cancel</button>
+          <button type="submit" id="submitColumn" class="btn primary">Add column</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="boardCreateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="boardCreateTitle">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="boardCreateEyebrow">Workspace</p>
+          <h2 id="boardCreateTitle">A new board</h2>
+        </div>
+        <button type="button" id="closeBoardCreate" class="btn ghost sm" aria-label="Close">Close</button>
+      </div>
+      <form id="boardCreateForm">
+        <div class="field">
+          <label for="boardCreateName">Name</label>
+          <input id="boardCreateName" class="input" maxlength="120" required placeholder="e.g. Home, Launch, Writing">
+        </div>
+        <div class="field">
+          <label for="boardCreateDescription">Description <span class="field-hint">(optional)</span></label>
+          <input id="boardCreateDescription" class="input" maxlength="200" placeholder="What belongs here?">
+        </div>
+        <div class="field">
+          <span class="label">Starting point</span>
+          <div id="boardCreateTemplates" class="template-picker" role="radiogroup" aria-label="Starting point"></div>
+        </div>
+        <div class="field">
+          <label for="boardCreateVisibility">Visibility</label>
+          <select id="boardCreateVisibility" class="select">
+            <option value="workspace">Everyone in the workspace</option>
+            <option value="private">Private to me</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelBoardCreate" class="btn ghost">Cancel</button>
+          <button type="submit" id="submitBoardCreate" class="btn primary">Create board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="offlineModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="offlineTitle">
+    <div class="modal" style="max-width:620px">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Local queue</p>
+          <h2 id="offlineTitle">Offline queue</h2>
+        </div>
+        <button type="button" id="closeOfflineModal" class="btn ghost sm" aria-label="Close">Close</button>
+      </div>
+      <p class="field-hint">Changes are replayed in the order you made them. Failed items are kept until you retry or discard them.</p>
+      <div id="offlineQueueList" class="detail-list"></div>
+      <div class="modal-actions">
+        <button type="button" id="offlineSyncButton" class="btn primary">Sync now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script src="/i18n.js" defer></script>
+  <script src="/sound.js" defer></script>
+  <script src="/offline.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
