@@ -1,0 +1,8 @@
+com\project3383\ApiSmokeTest.class
+com\project3383\OAuthServiceTest.class
+com\project3383\BoardTemplatesTest.class
+com\project3383\EmailDeliveryServiceTest.class
+com\project3383\MfaGuardTest.class
+com\project3383\ApiExceptionTest.class
+com\project3383\CurrentUserTest.class
+com\project3383\Project3383ApplicationTests.class
